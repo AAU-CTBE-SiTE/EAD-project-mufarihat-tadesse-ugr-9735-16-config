@@ -1,12 +1,18 @@
 spring:
   application:
     name: gateway
+
   cloud:
     gateway:
-      discovery:
-        locator:
-          enabled: true
-          lower-case-service-id: true
+      server:
+        webmvc:
+          routes:
+            - id: heritage-service
+              uri: lb://HERITAGE-SERVICE
+              predicates:
+                - Path=/heritage-service/**
+              filters:
+                - StripPrefix=1
 
 eureka:
   client:
@@ -14,6 +20,7 @@ eureka:
       defaultZone: http://localhost:8761/eureka/
     register-with-eureka: true
     fetch-registry: true
+
   instance:
     prefer-ip-address: true
 
@@ -21,4 +28,4 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info,gateway
+        include: health,info

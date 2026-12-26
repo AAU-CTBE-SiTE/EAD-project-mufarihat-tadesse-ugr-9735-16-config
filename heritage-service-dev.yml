@@ -5,7 +5,9 @@ spring:
   datasource:
     url: jdbc:mysql://localhost:3306/heritage_db
     username: ${DB_USERNAME:root}
-    password: ${DB_PASSWORD:}
+    password: ${DB_PASSWORD:Mufe22004}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
   jpa:
     hibernate:
       ddl-auto: update
