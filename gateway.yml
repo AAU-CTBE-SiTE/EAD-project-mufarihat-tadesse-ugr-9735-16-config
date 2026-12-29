@@ -7,6 +7,11 @@ spring:
       server:
         webmvc:
           routes:
+            - id: auth-user-service
+              uri: lb://AUTH-USER-SERVICE
+              predicates:
+                - Path=/api/auth/**
+
             - id: heritage-service
               uri: lb://HERITAGE-SERVICE
               predicates:
@@ -23,6 +28,10 @@ eureka:
 
   instance:
     prefer-ip-address: true
+
+
+jwt:
+  secret: ${JWT_SECRET}
 
 management:
   endpoints:
